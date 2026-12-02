@@ -7,3 +7,12 @@ export const METRIC_LABELS: Record<MetricKey, string> = {
   delivery: 'Релиз',
   fit: 'Синергия с MOX',
 }
+
+/** Короткие подписи для радара — длинные обрезаются на узкой карточке. */
+export const METRIC_SHORT: Record<MetricKey, string> = {
+  business: 'Бизнес',
+  quality: 'Проверка',
+  ai: 'AI',
+  delivery: 'Релиз',
+  fit: 'Синергия',
+}

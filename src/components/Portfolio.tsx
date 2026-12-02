@@ -2,7 +2,7 @@ import clsx from 'clsx'
 import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
 import { PolarAngleAxis, PolarGrid, Radar, RadarChart, ResponsiveContainer } from 'recharts'
-import { METRIC_LABELS } from '../data/metrics'
+import { METRIC_LABELS, METRIC_SHORT } from '../data/metrics'
 import { METRIC_KEYS } from '../data/types'
 import { computeMetrics, linksDone, score, verdict } from '../domain/journey'
 import { useJourneyState } from '../store/journey'
@@ -16,14 +16,14 @@ function useSnapshot() {
 
 function RadarBlock({ height }: { height: number }) {
   const { metrics } = useSnapshot()
-  const data = METRIC_KEYS.map((k) => ({ axis: METRIC_LABELS[k], value: metrics[k] }))
+  const data = METRIC_KEYS.map((k) => ({ axis: METRIC_SHORT[k], value: metrics[k] }))
   return (
     <div style={{ height }} aria-hidden>
       <ResponsiveContainer width="100%" height="100%">
         <RadarChart data={data} outerRadius="68%">
           <PolarGrid stroke="#dcdcdc" />
           <PolarAngleAxis dataKey="axis" tick={{ fill: '#717171', fontSize: 10, fontWeight: 600 }} />
-          <Radar dataKey="value" stroke="#111" strokeWidth={2} fill="#ff8562" fillOpacity={0.35} isAnimationActive animationDuration={500} />
+          <Radar dataKey="value" stroke="#111" strokeWidth={2} fill="#ff8562" fillOpacity={0.35} isAnimationActive={false} />
         </RadarChart>
       </ResponsiveContainer>
     </div>
