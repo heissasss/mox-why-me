@@ -1,0 +1,60 @@
+@import '@fontsource-variable/montserrat';
+@import 'tailwindcss';
+
+/* Design tokens — сняты с mox-studio.ru (computed styles) и адаптированы под светлую тему */
+@theme {
+  --font-sans: 'Montserrat Variable', Arial, sans-serif;
+
+  --color-paper: #eeeeee; /* светлый фон hero MOX */
+  --color-card: #ffffff;
+  --color-ink: #111111;
+  --color-night: #222222; /* тёмные секции MOX */
+  --color-muted: #717171; /* серые заголовки MOX */
+  --color-soft: #989898;
+  --color-line: #dcdcdc;
+  --color-coral: #ff8562; /* акцент MOX */
+  --color-mint: #8addd4; /* акцент MOX */
+
+  --radius-card: 28px;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-feature-settings: 'tnum' 1;
+}
+
+::selection {
+  background: var(--color-mint);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-coral);
+  outline-offset: 3px;
+}
+
+/* Крупная типографика в духе «BRANDING» на mox-studio.ru */
+.display {
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+}
+
+input[type='range'] {
+  accent-color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
